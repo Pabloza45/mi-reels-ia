@@ -1,0 +1,29 @@
+name: Build Android APK (Release, demo-signed)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk-release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.22.0"
+      - name: Generate demo keystore & key.properties
+        run: |
+          mkdir -p android/app
+          keytool -genkeypair -v -storetype PKCS12 -keystore android/app/release-demo.jks             -alias reelsKeyAlias -keyalg RSA -keysize 2048 -validity 3650             -storepass demopass -keypass demopass             -dname "CN=Demo,O=Reels,L=City,ST=State,C=ES"
+          cat > android/key.properties <<'EOF'
+          storePassword=demopass
+          keyPassword=demopass
+          keyAlias=reelsKeyAlias
+          storeFile=../app/release-demo.jks
+          EOF
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk-demo-signed
+          path: build/app/outputs/flutter-apk/app-release.apk

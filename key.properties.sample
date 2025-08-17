@@ -1,0 +1,4 @@
+storePassword=demopass
+keyPassword=demopass
+keyAlias=reelsKeyAlias
+storeFile=../app/reels-demo-keystore.jks
