@@ -1,8 +1,13 @@
-# Proyecto + CI listos (APK & AAB)
 
-Sube esta carpeta a **GitHub** tal cual. Luego, en **Actions**, ejecuta:
-- Build Android APK (Debug) → descarga `app-debug.apk` desde Artifacts.
-- Build Android APK (Release, demo-signed) → descarga `app-release.apk`.
-- Build Android AAB (Release, demo-signed) → descarga `app-release.aab` (para Play Console, pistas internas).
+# Proyecto Reels IA (Demo)
 
-Firma DEMO solo para pruebas. Para producción, usa tu keystore real con GitHub Secrets.
+Este proyecto contiene:
+- **reels_signed/** → app base en Flutter (demo).
+- **.github/workflows/** → flujos para que GitHub genere APK y AAB automáticamente.
+
+## Pasos rápidos
+1. Crea un repositorio en GitHub (público).
+2. Sube `.github` y `reels_signed` a la raíz del repo.
+3. Ve a la pestaña **Acciones** → habilita workflows.
+4. Ejecuta **Construir APK Android (Release, demo-firmada)**.
+5. Descarga el artefacto generado (`app-release.apk`) e instálalo en tu Android.
